@@ -1,8 +1,8 @@
 <p align="center">
   <h1 align="center">📱⚡ Antigravity Phone Integration</h1>
   <p align="center">
-    <strong>Your iPhone is now a keyboard for your Mac.<br>
-    Text a command. The AI builds it. iMessage delivers the receipts.</strong>
+    <strong>Your iPhone is now a keyboard and screen viewer for your Mac.<br>
+    Text a command from your couch. The AI executes it. iMessage delivers the visual receipts.</strong>
   </p>
   <p align="center">
     <a href="#-what-this-does"><img src="https://img.shields.io/badge/📱_iMessage-Native-25D366?style=for-the-badge" alt="iMessage Native"></a>
@@ -16,8 +16,9 @@
     <a href="#-the-big-claim">💥 The Claim</a> ·
     <a href="#-what-this-does">🤯 What It Does</a> ·
     <a href="#-how-it-works">🏗️ How</a> ·
-    <a href="#-mobile-mode--your-phone-is-the-keyboard">📱 Mobile Mode</a> ·
-    <a href="#-quick-start">⚡ Setup</a>
+    <a href="#-detailed-setup-instructions">⚡ Detailed Setup</a> ·
+    <a href="#-mobile-mode-guide">📱 Mobile Mode</a> ·
+    <a href="#-post-command-hook-guide">🎣 Hook Guide</a>
   </p>
 </p>
 
@@ -30,31 +31,6 @@
 > Text `"pull the latest, run tests, send me a screenshot of the dashboard"` from a Jacuzzi. The Mac does it — locally, privately, with a real AI driving. A minute later your phone buzzes with the results in Messages. No Telegram bot. No $20/mo SaaS. No cloud API reading your commands. Just iMessage, AppleScript, and a background daemon that turns your iPhone into a full remote control for the Antigravity GUI application.
 >
 > **Free yourself from the chair. Your phone is now the keyboard.** 🛋️📱→💻
-
----
-
-## 💬 iMessage — No Extra Apps Required
-
-If you have a Mac and an iPhone, you already have iMessage. It's built in, encrypted, and the app you use every day. This project is a documented, working method for sending text, images, and video from your Mac to your iPhone using nothing but iMessage — no Telegram, no Discord, no third-party services required.
-
-### 📎 How file sending actually works
-
-Sending file attachments via AppleScript on macOS Sequoia is unreliable with the standard approach. The `send file to buddy` command fails silently — it returns success but the attachment never arrives on the phone.
-
-**The method that works:**
-
-```
-1. Finder selects the file and copies it  (Cmd+C)
-   → creates the correct clipboard type Messages accepts
-2. open imessage://+1XXXXXXXXXX
-   → opens/focuses the conversation
-3. Cmd+V paste → Enter to send
-   → delivered ✅
-```
-
-This works for images and video files. Video files over 95MB are automatically compressed first using Apple's hardware encoder so they fit within iMessage limits.
-
-That's it. No extra apps. No accounts. No monthly fees. 🍎
 
 ---
 
@@ -73,257 +49,109 @@ You text Antigravity. The AI does things on your computer and texts you back —
 
 ---
 
-## 📱 Mobile Mode — Your Phone Is the Keyboard
+## ⚡ Detailed Setup Instructions
 
-**This is the part that flips the whole thing around.** Toggle mobile mode on and a background daemon (`imessage-listener.sh`) starts watching `~/Library/Messages/chat.db` every two seconds. When a text arrives from your phone, the daemon automatically activates the Antigravity window, focuses the text input, and pastes the message directly — submitting it instantly. Antigravity replies? A short summary comes back to your phone via `imessage-send.sh`.
+Follow these instructions step-by-step to configure and install the integration:
 
-```
-        🛋️  COUCH / JACUZZI / ANYWHERE                🖥️  DESK (AWAKE / FRONTMOST)
-                      │                                         │
-                      │  "commit the changes and push"          │
-                      ▼                                         │
-              📱 iPhone iMessage   ───────────────────────►  💻 Mac (awake — caffeinated)
-                      ▲                                         │
-                      │                                         ├── listener.sh reads chat.db
-                      │                                         ├── activates Antigravity GUI
-                      │                                         ├── pastes message + hits Enter
-                      │                                         │   + runs agents / MCP tools
-                      │  "✅ pushed to main (7 files)"          ├── texts the summary back
-                      └─────────────────────────────────────────┘
-```
-
-**Short-reply contract:** phone replies are capped at 3 sentences so you can read them at a glance.
-
-**Turn it on, walk away:**
+### Step 1: Clone the Repository
+Clone this integration repository to a local folder on your Mac:
 ```bash
-bash ~/.antigravity-phone-integration/imessage-toggle.sh        # targets the Antigravity GUI window
-# from here: your phone is the keyboard. text "stop" from the phone to turn it off.
-```
-
----
-
-## 🏗️ How It Works
-
-```
-Your iPhone 📲
-     │
-     ▼  iMessage
-Your Mac 💻 (Antigravity GUI running)
-     │
-     ├── reads your message from Messages SQLite DB
-     ├── executes the task (browse, record, screenshot, edit)
-     └── sends result back → text / image / video
-```
-
-Antigravity reads incoming messages directly from `~/Library/Messages/chat.db` — no server, no API, no internet middleman. 100% local. 🔒
-
----
-
-## ⚡ Quick Start
-
-### Requirements
-- 🍎 Mac (macOS 12+)
-- 📱 iPhone with iMessage
-- 🤖 [Antigravity GUI](https://github.com/alstafeev/antigravity-phone-integration) installed and running
-- 🍺 `ffmpeg` — `brew install ffmpeg`
-- 🐍 Python 3 + deps — `pip install -r studio-record/requirements.txt`
-- ✅ Messages app signed into your Apple ID
-
-### Setup (60 seconds)
-
-```bash
-# 1. Clone the repo
 git clone https://github.com/alstafeev/antigravity-phone-integration
 cd antigravity-phone-integration
+```
 
-# 2. Run setup — creates config.sh template
+### Step 2: Initialize Configuration Template
+Run the setup script for the first time. This creates a gitignored `config.sh` file from the template:
+```bash
 bash setup.sh
+```
 
-# 3. Fill in your details
-nano config.sh
-#   → Set BUDDY to your iPhone number (+15551234567)
-#   → Set APPLE_ID_EMAIL to your Apple ID
+### Step 3: Populate your Config File
+Open the newly created `config.sh` in the root of the repository and fill in your personal parameters:
+* **`BUDDY`**: Set to your iPhone number including country code (e.g. `BUDDY="+15551234567"`).
+* **`APPLE_ID_EMAIL`**: Set to your Apple ID email address (e.g. `APPLE_ID_EMAIL="you@example.com"`).
+* **`ANTIGRAVITY_APP`**: Target GUI application name. Defaults to `"Antigravity"`.
+* **`FFMPEG`**: Path to your system ffmpeg executable (typically `/opt/homebrew/bin/ffmpeg`).
 
-# 4. Run setup again to install
+### Step 4: Finish Installation
+Run the setup script one more time to compile the custom Swift helpers, install scripts to the target folder, and wire status configurations:
+```bash
 bash setup.sh
-
-# 5. Test it
-~/.antigravity-phone-integration/imessage-send.sh "Hello from Antigravity! 👋"
 ```
+This installs everything cleanly to the **`~/.antigravity-phone-integration/`** folder.
 
 ---
 
-## 📂 What's Inside
+## 🔒 macOS System Permissions Guide
 
-```
-📁 scripts/
-   📜 imessage-send.sh          — send a text message to your phone
-   📜 imessage-send-image.sh    — send an image (PNG/JPG/GIF)
-   📜 imessage-send-video.sh    — send a video (auto-compresses if >95MB)
-   📜 imessage-toggle.sh        — toggle mobile mode on/off
-   📜 imessage-receive.sh       — wait for your reply (polls Messages DB)
-   🐍 build_production_video.py — full video editor: silence cut + title card + subtitles
+For macOS security reasons, you **MUST** grant specific permissions to the parent application running your terminal/commands (e.g., **Ghostty**, **Terminal**, or **iTerm2**). Open **System Settings ➔ Privacy & Security** and configure the following:
 
-🌐 browser-agent.py              — autonomous browser agent (CDP + MLX/Antigravity)
-
-📁 studio-record/
-   🎬 studio_record.py          — recording app (screen / webcam / PiP)
-   📄 requirements.txt          — Python deps
-   📄 README.md                 — setup + API docs
-   🖼️  backgrounds/              — 32 virtual backgrounds included
-
-📁 examples/
-   🎬 uv-jars-example-output.mp4 — produced with this exact pipeline
-
-📄 config.example.sh            — your personal settings template
-📄 setup.sh                     — one-command installer
-```
+1. 📂 **Full Disk Access**:
+   * **Why**: The background daemon needs permission to read the Messages SQLite database at `~/Library/Messages/chat.db` to listen to incoming texts.
+   * **Action**: Locate **Full Disk Access**, click `+`, and add your terminal application.
+2. ♿ **Accessibility**:
+   * **Why**: AppleScript and System Events require assistive access to simulate keystrokes (`Cmd+V` paste and `Enter` keys) inside the Antigravity GUI application.
+   * **Action**: Locate **Accessibility** and toggle the switch ON for your terminal application.
+3. 🎬 **Screen & System Audio Recording**:
+   * **Why**: The window capture utility uses `screencapture -l` to capture only the Antigravity window area instead of taking full desktop screenshots.
+   * **Action**: Locate **Screen & System Audio Recording** and toggle it ON for your terminal application.
 
 ---
 
-## 🎬 The Video Pipeline
+## 📱 Mobile Mode Guide
 
-Antigravity can build **fully produced videos** from raw screen recordings and send them to your phone:
+Mobile Mode turns your iPhone into a remote keyboard and viewer.
 
-```
-Raw screen recording
-       │
-       ▼
-✂️  Silence cut (keeps only the good parts)
-       │
-       ▼
-🎨  Title card rendered (Pillow — Navy + Cyan style)
-       │
-       ▼
-📝  Subtitles overlaid (timed to speech)
-       │
-       ▼
-🏁  End card added
-       │
-       ▼
-🗜️  Compressed to <95MB for iMessage
-       │
-       ▼
-📲  Sent to your iPhone
-```
-
-See `scripts/build_production_video.py` for the full script. Customize title/end cards, branding, subtitle timing — it's all in there.
-
----
-
-## 🌐 Browser Agent
-
-Autonomous browser agent — the agent controls **Brave** directly via Chrome DevTools Protocol to grab anything from the web before sending it to your phone.
-
+### How to Turn ON Mobile Mode
+To start the daemon on your Mac, run:
 ```bash
-# Prerequisites: Brave with remote debugging + MLX server running
-open -a "Brave Browser" --args --remote-debugging-port=9222
-python ~/.local/mlx-native-server/server.py &
-
-# Run it
-python browser-agent.py "Find a cool article about X and screenshot it"
-```
-
-**Why it's different from normal browser automation:**
-
-Most tools break on news sites because comment widgets and embedded content live inside cross-origin iframes + Shadow DOM. This agent uses raw CDP primitives that bypass all of that:
-
-```
-DOM.getDocument(pierce: true)   → sees through iframes + Shadow DOM
-DOM.focus(nodeId)               → focuses any element regardless of origin
-Input.insertText(text)          → types into anything
-```
-
-**Works with both local AI and cloud APIs** — just point it at the right server.
-
----
-
-## 🎬 Studio Record
-
-The repo includes **Studio Record** — a full dark-glass recording app with a built-in HTTP API so Antigravity can control it autonomously.
-
-```bash
-# Install deps
-cd studio-record && pip install -r requirements.txt
-
-# Download the ML model for background removal
-curl -L -o studio-record/selfie_segmenter.tflite \
-  "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite"
-
-# Launch it
-python studio-record/studio_record.py
-```
-
-Once running, the agent can control it:
-```bash
-curl -X POST http://127.0.0.1:17494/start?mode=screen   # 🔴 start recording
-curl -X POST http://127.0.0.1:17494/stop                 # ⏹️  stop + save
-curl http://127.0.0.1:17494/status                       # 📊 check status
-```
-
-**Recording modes:** `screen` | `face` | `screen_face` (PiP)
-**32 virtual backgrounds** included — swap live in the UI 🌅
-
----
-
-## 🔧 Permissions You'll Need
-
-Grant these in **System Settings → Privacy & Security**:
-
-| Permission | Why |
-|---|---|
-| 📂 **Full Disk Access** → Terminal / Antigravity | Read `~/Library/Messages/chat.db` |
-| ♿ **Accessibility** → Terminal / Antigravity | Control Messages app to send |
-| 🎬 **Screen Recording** → Terminal / Antigravity | Capture your screen / window |
-
----
-
-## 🤖 Wiring Into Antigravity
-
-Add this to your `AGENTS.md` so the agent knows how to use the pipeline:
-
-```markdown
-## 📱 iMessage Agent
-
-Send/receive iMessages to control Antigravity from your phone.
-
-### Send a message:
-bash ~/.antigravity-phone-integration/imessage-send.sh "Your message"
-
-### Send an image:
-bash ~/.antigravity-phone-integration/imessage-send-image.sh /path/to/image.png
-
-### Send a video:
-bash ~/.antigravity-phone-integration/imessage-send-video.sh /path/to/video.mp4
-
-### Wait for reply:
-bash ~/.antigravity-phone-integration/imessage-receive.sh
-
-### Toggle mobile mode (starts the background listener):
 bash ~/.antigravity-phone-integration/imessage-toggle.sh
 ```
+* You will receive a confirmation iMessage on your iPhone.
+* A background daemon (`imessage-listener.sh`) will start polling `chat.db` every 2 seconds.
+* When a message arrives from your phone, the daemon uses AppleScript to bring the `Antigravity` GUI application to the front, focus its text box, paste the message, and hit `Enter` automatically.
+
+### How to Turn OFF Mobile Mode
+To stop the daemon and return to normal keyboard mode, you can do either:
+* **From your phone**: Simply text the word **`stop`** to your iMessage thread. The daemon will capture it, shut down cleanly, and text back confirmation.
+* **From your computer**: Run the toggle command again in your terminal:
+  ```bash
+  bash ~/.antigravity-phone-integration/imessage-toggle.sh
+  ```
 
 ---
 
-## 💡 Pro Tips
+## 🎣 Post-Command Hook Guide
 
-- 🔄 **Loop it** — The loop can run in a send → wait → reply cycle indefinitely. Text "stop" to end it.
-- 📹 **Screen recordings** — The agent uses the Studio Record API (`http://127.0.0.1:17494`) to start/stop recordings programmatically.
-- 🗜️ **Video compression** — `imessage-send-video.sh` auto-compresses anything over 95MB using Apple's hardware encoder (`h264_videotoolbox`) — fast and quality.
-- 🔒 **`config.sh` is gitignored** — your phone number and email never leave your machine.
+You can configure the integration to automatically text you status messages and screenshots after each step or command execution.
+
+### Installation
+Add the following line to your **`~/.gemini/settings.json`** (or `~/.gemini/antigravity/settings.json`) file:
+```json
+{
+  "postCommand": "bash ~/.antigravity-phone-integration/post-command-hook.sh"
+}
+```
+
+### Safety and Fallback Rules
+To make the hook comfortable and non-intrusive, it implements the following logic:
+1. **Working at Desk Check (Safety Guardrail)**: If Mobile Mode is turned OFF, the hook exits immediately without sending anything. You will **never** be spammed while typing commands at your computer.
+2. **GUI App Detection**: If Mobile Mode is ON, it attempts to find the active `Antigravity` window, captures only the GUI layout, and sends the image.
+3. **CLI/Terminal Fallback**: If the GUI application is closed or not running, the hook automatically searches for active window instances of your shell/IDE (**Ghostty**, **Terminal**, **iTerm2**, or **Xcode**), captures that window instead, and texts it to you.
+4. **Text-Only Fallback**: If no terminal window can be identified, it falls back to sending only the text status update to conserve bandwidth and prevent sending full desktop spam.
+
+---
+
+## 🏗️ How It Works (Native Stack)
+
+* **iMessage SQLite Reading**: The bash script reads incoming messages natively from `~/Library/Messages/chat.db` using sqlite3 commands. No third-party network APIs or gateways are used.
+* **get_window_id**: A compiled Swift helper utilizing macOS `CoreGraphics` APIs to locate active window numbers without triggering accessibility alert panels.
+* **copy_file_to_clipboard**: A compiled Swift helper interacting with AppKit `NSPasteboard` to copy raw file URLs to the system clipboard, allowing visual pasting into GUI drop areas.
 
 ---
 
 ## 🐛 Troubleshooting
 
-**Messages won't send?**
-→ Check Accessibility permissions for Terminal in System Settings.
-
-**Video not arriving on phone?**
-→ The Finder clipboard trick is required — direct AppleScript file sends fail silently on iMessage. The script handles this automatically.
-
-**`chat.db` permission denied?**
-→ Grant Full Disk Access to Terminal (or your application).
-
-**Receive script times out immediately?**
-→ Double-check `BUDDY` and `APPLE_ID_EMAIL` in `config.sh` match what's in your Messages conversations.
+* **Permission denied on `chat.db`**: Go to System Settings ➔ Privacy & Security ➔ Full Disk Access and ensure your terminal process is toggled ON.
+* **System Events got an error / Assistive access not allowed (-1719)**: Go to System Settings ➔ Privacy & Security ➔ Accessibility and ensure your terminal process is toggled ON.
+* **Screenshots are blank or fail**: Go to System Settings ➔ Privacy & Security ➔ Screen & System Audio Recording and ensure your terminal process is toggled ON.
