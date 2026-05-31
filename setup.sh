@@ -43,19 +43,11 @@ fi
 INTEGRATION_DIR="$HOME/.antigravity-phone-integration"
 mkdir -p "$INTEGRATION_DIR"
 
-for file in imessage-send.sh imessage-send-image.sh imessage-send-video.sh \
-            imessage-toggle.sh imessage-receive.sh imessage-ask.sh \
-            imessage-agent.sh statusline.sh \
-            get_window_id.swift copy_file_to_clipboard.swift; do
-    cp "$REPO_DIR/scripts/$file" "$INTEGRATION_DIR/$file"
-    chmod +x "$INTEGRATION_DIR/$file"
-done
-
-# Copy compiled binaries if they exist
-for bin in get_window_id copy_file_to_clipboard; do
-    if [ -f "$REPO_DIR/scripts/$bin" ]; then
-        cp "$REPO_DIR/scripts/$bin" "$INTEGRATION_DIR/$bin"
-        chmod +x "$INTEGRATION_DIR/$bin"
+for file in "$REPO_DIR/scripts/"*; do
+    if [ -f "$file" ]; then
+        base=$(basename "$file")
+        cp "$file" "$INTEGRATION_DIR/$base"
+        chmod +x "$INTEGRATION_DIR/$base"
     fi
 done
 
