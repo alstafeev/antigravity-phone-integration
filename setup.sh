@@ -53,21 +53,22 @@ done
 
 echo "✅ Scripts and helpers installed to ~/.antigravity-phone-integration/"
 
-# 3b. Wire statusline into Antigravity settings.json (additive, preserves existing keys)
-SETTINGS="$HOME/.antigravity/settings.json"
+# 3b. Wire statusline into settings files (additive, preserves existing keys)
 if command -v jq >/dev/null 2>&1; then
-    mkdir -p "$HOME/.antigravity"
-    if [ -f "$SETTINGS" ]; then
-        TMP=$(mktemp)
-        jq '.statusLine = {"type":"command","command":"bash ~/.antigravity-phone-integration/statusline.sh"}' \
-            "$SETTINGS" > "$TMP" && mv "$TMP" "$SETTINGS"
-    else
-        echo '{"statusLine":{"type":"command","command":"bash ~/.antigravity-phone-integration/statusline.sh"}}' \
-            | jq . > "$SETTINGS"
-    fi
-    echo "✅ Statusline wired into ~/.antigravity/settings.json"
+    for settings_path in "$HOME/.gemini/settings.json" "$HOME/.gemini/antigravity/settings.json" "$HOME/.antigravity/settings.json"; do
+        mkdir -p "$(dirname "$settings_path")"
+        if [ -f "$settings_path" ]; then
+            TMP=$(mktemp)
+            jq '.statusLine = {"type":"command","command":"bash ~/.antigravity-phone-integration/statusline.sh"}' \
+                "$settings_path" > "$TMP" && mv "$TMP" "$settings_path"
+        else
+            echo '{"statusLine":{"type":"command","command":"bash ~/.antigravity-phone-integration/statusline.sh"}}' \
+                | jq . > "$settings_path"
+        fi
+        echo "✅ Statusline wired into $settings_path"
+    done
 else
-    echo "⚠️  jq not found — skipped settings.json update. Install with: brew install jq"
+    echo "⚠️  jq not found — skipped settings.json updates. Install with: brew install jq"
 fi
 
 # 4. Copy config to ~/.antigravity-phone-integration/ so scripts can find it
