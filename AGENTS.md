@@ -1,8 +1,8 @@
-# Claude Screen to Phone — Instructions
+# Antigravity Phone Integration — Instructions
 
 ## 📱 iMessage Agent
 
-Send and receive iMessages to control Claude from your iPhone and send back text, images, and video.
+Send and receive iMessages to control Antigravity from your iPhone and send back text, images, and video.
 
 ### Setup (first time)
 Run `bash setup.sh` and fill in `config.sh` with your phone number before using any of these.
@@ -67,7 +67,7 @@ bash ~/.antigravity-phone-integration/imessage-receive.sh 60      # wait up to 6
   - `imessage-startup-lock` — buffer (don't forward) while the launcher's app is still starting up
   - `imessage-ask-active` — consume the next reply inside `imessage-ask.sh` instead of forwarding it
 - Phone texts "stop" → daemon exits + mobile mode off
-- Icon-based launchers (`📱 Claude Phone.command`, `📱 Gemma Phone.command`) in `launchers/` show the pattern: clean state → capture TTY → start listener → `caffeinate -w $$` → exec the app.
+- Icon-based launchers (`📱 Antigravity Phone.command`, `📱 Gemma Phone.command`) in `launchers/` show the pattern: clean state → capture TTY → start listener → `caffeinate -w $$` → exec the app.
 
 ### 🚨 CRITICAL — Phone replies must be SHORT (2-3 lines, max 3 sentences)
 When mobile mode is ON, messages sent back to the phone MUST be scannable at a glance:
@@ -77,19 +77,19 @@ When mobile mode is ON, messages sent back to the phone MUST be scannable at a g
 
 ## 📊 Statusline (context bar + agent tag + mobile flag)
 
-`scripts/statusline.sh` is a Claude Code statusline that renders, at the bottom of every session:
+`scripts/statusline.sh` is an Antigravity statusline that renders, at the bottom of every session:
 
 ```
 [NARRATE] █████░░░░░ 47%  📱 Mobile Mode OFF
 ```
 
-- **Agent tag** comes from the `CLAUDE_SESSION_LABEL` env var. Export this from each
-  desktop launcher (e.g. `export CLAUDE_SESSION_LABEL='Llama 70B · Local'`) and add a
+- **Agent tag** comes from the `ANTIGRAVITY_SESSION_LABEL` env var. Export this from each
+  desktop launcher (e.g. `export ANTIGRAVITY_SESSION_LABEL='Llama 70B · Local'`) and add a
   matching `case` entry in `statusline.sh` to map it to a short tag.
 - **Context bar** is color-tiered: green <40%, cyan 40–69%, yellow 70–89%, red 90%+.
 - **Mobile flag** mirrors the file `imessage-toggle.sh` writes — blue when on, gray when off.
 
-`setup.sh` installs it to `~/.antigravity-phone-integration/statusline.sh` and wires it into `~/.claude/settings.json` automatically.
+`setup.sh` installs it to `~/.antigravity-phone-integration/statusline.sh` and wires it into `~/.antigravity/settings.json` automatically.
 
 ## 🎬 Studio Record (screen recording)
 

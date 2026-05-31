@@ -1,6 +1,6 @@
 #!/bin/bash
 # ─────────────────────────────────────────────
-#  Claude Screen to Phone — Configuration
+#  Antigravity Phone Integration — Configuration
 #  Copy this file to config.sh and fill it in.
 #  config.sh is gitignored — your info stays private.
 # ─────────────────────────────────────────────

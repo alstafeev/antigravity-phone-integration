@@ -1,13 +1,13 @@
 #!/bin/bash
 # ─────────────────────────────────────────────
-#  Claude Screen to Phone — One-Time Setup
+#  Antigravity Phone Integration — One-Time Setup
 # ─────────────────────────────────────────────
 
 set -e
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 echo ""
-echo "📱 Claude Screen to Phone — Setup"
+echo "📱 Antigravity Phone Integration — Setup"
 echo "──────────────────────────────────"
 
 # 1. Create config.sh from example
@@ -53,10 +53,10 @@ done
 
 echo "✅ Scripts and helpers installed to ~/.antigravity-phone-integration/"
 
-# 3b. Wire statusline into Claude Code's settings.json (additive, preserves existing keys)
-SETTINGS="$HOME/.claude/settings.json"
+# 3b. Wire statusline into Antigravity settings.json (additive, preserves existing keys)
+SETTINGS="$HOME/.antigravity/settings.json"
 if command -v jq >/dev/null 2>&1; then
-    mkdir -p "$HOME/.claude"
+    mkdir -p "$HOME/.antigravity"
     if [ -f "$SETTINGS" ]; then
         TMP=$(mktemp)
         jq '.statusLine = {"type":"command","command":"bash ~/.antigravity-phone-integration/statusline.sh"}' \
@@ -65,7 +65,7 @@ if command -v jq >/dev/null 2>&1; then
         echo '{"statusLine":{"type":"command","command":"bash ~/.antigravity-phone-integration/statusline.sh"}}' \
             | jq . > "$SETTINGS"
     fi
-    echo "✅ Statusline wired into ~/.claude/settings.json"
+    echo "✅ Statusline wired into ~/.antigravity/settings.json"
 else
     echo "⚠️  jq not found — skipped settings.json update. Install with: brew install jq"
 fi
@@ -78,7 +78,7 @@ echo ""
 echo "🎉 Setup complete!"
 echo ""
 echo "Try it:"
-echo "  ~/.antigravity-phone-integration/imessage-send.sh 'Hello from Claude!'"
+echo "  ~/.antigravity-phone-integration/imessage-send.sh 'Hello from Antigravity!'"
 echo "  ~/.antigravity-phone-integration/imessage-send-image.sh /path/to/image.png"
 echo "  ~/.antigravity-phone-integration/imessage-send-video.sh /path/to/video.mp4"
 echo ""

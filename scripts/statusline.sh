@@ -30,16 +30,16 @@ bar=""
 for ((i=0; i<filled; i++)); do bar+="█"; done
 for ((i=0; i<empty; i++)); do bar+="░"; done
 
-# Agent label from CLAUDE_SESSION_LABEL exported by desktop launchers
-case "$CLAUDE_SESSION_LABEL" in
+# Agent label from ANTIGRAVITY_SESSION_LABEL exported by desktop launchers
+case "$ANTIGRAVITY_SESSION_LABEL" in
     "Llama 70B"*)        AGENT="LLAMA 70B"     ;;
     "Gemma 4 Browser"*)  AGENT="GEMMA BROWSER" ;;
     "Gemma 4"*)          AGENT="GEMMA CODE"    ;;
     "Browser Agent"*)    AGENT="BROWSER AGENT" ;;
-    "Claude Code"*)      AGENT="CLAUDE CODE"   ;;
-    "NarrativeClaude"*)  AGENT="NARRATE"       ;;
+    "Antigravity"*)      AGENT="ANTIGRAVITY"   ;;
+    "NarrativeAntigravity"*)  AGENT="NARRATE"  ;;
     "")                  AGENT=""              ;;
-    *)                   AGENT="$CLAUDE_SESSION_LABEL" ;;
+    *)                   AGENT="$ANTIGRAVITY_SESSION_LABEL" ;;
 esac
 
 PURPLE="\033[38;2;175;130;255m"

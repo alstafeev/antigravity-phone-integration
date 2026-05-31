@@ -128,7 +128,7 @@ APPLESCRIPT
 )
             echo "$(date) — forwarded ROWID=$ROWID: $CLEAN_TEXT [applescript: $ACTIVATED]"
 
-            # Small breather between messages so Claude Code can register them in order
+            # Small breather between messages so Antigravity can register them in order
             sleep 0.5
         done <<< "$NEW_MSGS"
     fi

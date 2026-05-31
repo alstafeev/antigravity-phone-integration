@@ -296,7 +296,7 @@ def _studio_status() -> str:
 
 MLX_URL = os.environ.get("MLX_URL", "http://localhost:4000")
 CDP_URL = os.environ.get("CDP_URL", "http://127.0.0.1:9222")
-MODEL = os.environ.get("MLX_MODEL_NAME", "claude-sonnet-4-6")
+MODEL = os.environ.get("MLX_MODEL_NAME", "antigravity-model")
 MAX_STEPS = int(os.environ.get("MAX_STEPS", "30"))
 
 B, G, Y, R, D, BD, RS = "\033[94m", "\033[92m", "\033[93m", "\033[91m", "\033[2m", "\033[1m", "\033[0m"

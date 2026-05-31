@@ -1,6 +1,6 @@
 # 🎬 Studio Record
 
-**A beautiful dark-glass recording app for Mac — screen, webcam, or both. Controllable via HTTP API so Claude can start/stop recordings automatically.**
+**A beautiful dark-glass recording app for Mac — screen, webcam, or both. Controllable via HTTP API so Antigravity can start/stop recordings automatically.**
 
 ---
 
@@ -11,7 +11,7 @@
 - 🖥️🎥 **Screen + Face** — picture-in-picture mode
 - 🌅 **32 virtual backgrounds** — included in `/backgrounds/`
 - 🔇 **Background removal** — MediaPipe ML segmentation
-- 🤖 **HTTP API** — Claude can control it remotely on port `17494`
+- 🤖 **HTTP API** — Antigravity can control it remotely on port `17494`
 
 ---
 
@@ -44,7 +44,7 @@ Recordings save to `~/Desktop/Screen Recordings/` by default.
 
 ---
 
-## 🤖 HTTP API (for Claude Code)
+## 🤖 HTTP API (for Antigravity)
 
 Once running, Studio Record exposes a local API on `http://127.0.0.1:17494`:
 
@@ -65,7 +65,7 @@ curl -X POST http://127.0.0.1:17494/stop
 curl http://127.0.0.1:17494/status
 ```
 
-Claude uses this to autonomously record, stop, then send the video to your phone.
+The agent uses this to autonomously record, stop, then send the video to your phone.
 
 ---
 
